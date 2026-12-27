@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" width="100%" alt="DIU Assistant: answers about Daffodil International University, grounded in its own website">
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg"><img src=".github/assets/banner-light.svg" width="100%" alt="DIU Assistant"></picture>
 </p>
 
 <p align="center">
@@ -15,11 +15,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-1f2937?style=flat-square&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/React-18-1f2937?style=flat-square&logo=react&logoColor=white" alt="React 18">
-  <img src="https://img.shields.io/badge/Vite-1f2937?style=flat-square&logo=vite&logoColor=white" alt="Vite">
-  <img src="https://img.shields.io/badge/Google_Gemini-1f2937?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini">
-  <img src="https://img.shields.io/badge/Supabase-optional-1f2937?style=flat-square&logo=supabase&logoColor=white" alt="Supabase optional">
+  <img src="https://img.shields.io/badge/Python-1f2937?style=flat-square&labelColor=1f2937&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/React-18-1f2937?style=flat-square&labelColor=1f2937&logo=react&logoColor=white" alt="React 18">
+  <img src="https://img.shields.io/badge/Vite-1f2937?style=flat-square&labelColor=1f2937&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Google_Gemini-1f2937?style=flat-square&labelColor=1f2937&logo=googlegemini&logoColor=white" alt="Google Gemini">
+  <img src="https://img.shields.io/badge/Supabase-optional-1f2937?style=flat-square&labelColor=1f2937&logo=supabase&logoColor=white" alt="Supabase optional">
 </p>
 
 ![A question about GPA requirements, answered in the chat with an admission dashboard beside it](assets/preview.png)
