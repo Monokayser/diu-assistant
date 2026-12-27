@@ -1,120 +1,78 @@
-# DIU Assistant
+<p align="center">
+  <img src=".github/assets/banner.svg" width="100%" alt="DIU Assistant: answers about Daffodil International University, grounded in its own website">
+</p>
 
-<div align="center">
+<p align="center">
+  Ask about admissions, programs, scholarships and fees. The answer comes with an interactive dashboard when a table or calculator explains it better.
+</p>
 
-**A state-of-the-art Gemini-powered assistant for Daffodil International University.**
+<p align="center">
+  <a href="#quick-start"><b>Quick start</b></a> ·
+  <a href="docs/architecture.md">Architecture</a> ·
+  <a href="docs/project_report.pdf">Project report</a> ·
+  <a href="docs/presentation.pdf">Presentation</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-1f2937?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/React-18-1f2937?style=flat-square&logo=react&logoColor=white" alt="React 18">
+  <img src="https://img.shields.io/badge/Vite-1f2937?style=flat-square&logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Google_Gemini-1f2937?style=flat-square&logo=googlegemini&logoColor=white" alt="Google Gemini">
+  <img src="https://img.shields.io/badge/Supabase-optional-1f2937?style=flat-square&logo=supabase&logoColor=white" alt="Supabase optional">
+</p>
 
----
+![A question about GPA requirements, answered in the chat with an admission dashboard beside it](assets/preview.png)
 
-![Admission Intelligence Dashboard](./assets/preview.png)
+## What it does
 
-DIU Assistant is a modern React + Vite web application featuring a Gemini-powered backend. It is designed to assist with admissions, academic programs, scholarships, fees, and university documentation through an intuitive, interactive interface.
+| Feature | Details |
+|---|---|
+| **Grounded answers** | Searches an index of 1,001 pages, split into 2,466 passages, built mainly from the university website in April 2026 |
+| **Canvas** | Builds interactive dashboards, such as an eligibility and waiver calculator, next to the conversation |
+| **Your documents** | Upload a handbook or notice and ask about it |
+| **Specialist modes** | Admission, course and scholarship modes on one shared workflow |
+| **Voice** | Speak a question instead of typing it |
+| **History** | Conversations are saved in Supabase, or in the browser when Supabase is not set up |
 
-## Dashboard Experience
+The assistant can make mistakes. Confirm fees, deadlines and requirements with the university.
 
-The DIU Assistant features an advanced "Canvas" system that generates real-time, interactive dashboards for complex university data.
+## How it works
 
-- **Real-time Eligibility Evaluators**: Calculate your waiver and eligibility instantly.
-- **Deep Data Visualization**: High-fidelity charts and tables for admission standards.
-- **Context-Aware Design**: Perfectly matches your current conversation topic.
-
-## Group 1 Alignment
-
-This repository is organized around the Group 1 "University Knowledge Assistant" track from the course handbook:
-
-- **Project 1 - Campus FAQ Chatbot**: DIU policy and university Q&A through the indexed campus knowledge base.
-- **Project 2 - RAG-based University Assistant**: document upload, chunking, retrieval, and answer grounding for handbook-like sources.
-- **Project 3 - Agentic University Assistant**: specialist admission, course, and scholarship modes layered on the shared assistant workflow.
-
-The handbook's folder structure is a suggested baseline, so this repo keeps the same concepts in a web-app-friendly layout:
-
-- `data/raw/` and `data/processed/` separate source inputs from prepared knowledge assets.
-- `src/` contains the retrieval, prompting, and API logic that a generic `src/` folder would usually hold.
-- `frontend/` serves the same purpose as a generic `app/` folder, but split for React + Vite deployment.
-- `docs/` is reserved for submission artifacts and deployment notes.
-
-
-## Stack
-
-- `frontend/`: React 18 + Vite UI
-- `app/main.py`: Python HTTP API used locally and as the permanent production backend source
-- `src/`: backend logic organized into `api/`, `apps/`, and `core/` subpackages
-- `supabase/`: schema and production policy SQL
-- `data/`: raw inputs and processed DIU knowledge data
-- `docs/`: submission-facing architecture, deployment, and report materials
-- `scripts/`: maintenance, indexing, and log review helpers
-- `tests/`: backend test suite plus lightweight frontend unit tests
-
-## Directory Map
-
-├── app/
-│   ├── main.py
-│   └── streamlit_app.py
-├── src/
-│   ├── ingestion.py
-│   ├── embeddings.py
-│   ├── rag_pipeline.py
-│   ├── agents.py
-│   ├── api/
-│   │   └── errors.py
-│   ├── apps/
-│   │   ├── canvas/
-│   │   │   └── services/
-│   │   │       └── artifacts.py
-│   │   └── documents/
-│   │       └── rag/
-│   │           ├── ingestion.py
-│   │           └── pipeline.py
-│   └── core/
-│       ├── config.py
-│       ├── gemini.py
-│       └── knowledge.py
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── apps/
-│   │   │   ├── canvas/
-│   │   │   ├── chat/
-│   │   │   │   ├── components/
-│   │   │   │   ├── hooks/
-│   │   │   │   └── services/
-│   │   │   ├── layout/
-│   │   │   └── voice/
-│   │   ├── utils/
-│   │   ├── styles/
-│   │   │   └── index.css
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-├── data/
-│   ├── raw/
-│   └── processed/
-│       └── daffodil_site_index.json
-├── docs/
-│   ├── architecture.md
-│   ├── deployment.md
-│   ├── observability.md
-│   ├── project_report_outline.md
-│   ├── submission_checklist.md
-│   └── README.md
-├── scripts/
-├── tmp/
-│   ├── canvas_artifacts/
-│   └── uploaded_contexts/
-├── requirements.txt
-└── CHANGELOG.md
+```mermaid
+flowchart LR
+    U["Student"] --> F["React app<br>chat, canvas, voice"]
+    F -->|"/api"| B["Python API"]
+    B --> K["Retrieval"]
+    K --> I[("University index<br>2,466 passages")]
+    K --> D[("Uploaded documents")]
+    K --> G["Gemini"]
+    G --> A["Grounded answer"]
+    G --> C["Canvas dashboard"]
+    A --> F
+    C --> F
 ```
 
-## Environment Setup
+## Quick start
 
-1. Copy the example env files:
-   - `.env.example` -> `.env`
-   - `frontend/.env.example` -> `frontend/.env`
-2. Create or connect a Supabase project if you want persistent storage.
-3. Run `supabase/schema.sql` in Supabase if you need the database objects.
+You need Node.js, Python 3 and a [Gemini API key](https://aistudio.google.com/apikey).
+
+```bash
+npm install
+npm --prefix frontend install
+pip install -r requirements.txt
+```
+
+Copy `.env.example` to `.env` and `frontend/.env.example` to `frontend/.env`, add your key as `GEMINI_API_KEY`, then:
+
+```bash
+npm run dev
+```
+
+The app opens at http://localhost:5173 and the API at http://127.0.0.1:8765. The microphone needs `localhost` or HTTPS.
+
+<details>
+<summary><b>All environment variables</b></summary>
 
 Root `.env`:
 
@@ -157,104 +115,44 @@ VITE_API_URL=
 
 Leave `VITE_API_URL` blank for local development so the frontend talks to the local Python API at `http://127.0.0.1:8765`.
 
-## Install
+</details>
 
-```bash
-npm install
-npm --prefix frontend install
-pip install -r requirements.txt
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the app and the API together |
+| `npm run dev:api`, `npm run dev:frontend` | Runs one of them |
+| `npm run build` | Builds the frontend |
+| `npm test` | Runs all tests |
+| `npm run test:backend`, `npm run test:frontend` | Runs one test suite |
+| `npm run refresh:knowledge` | Rebuilds the university index |
+
+## Project structure
+
+```text
+app/          API entry point, plus a Streamlit version
+src/          Retrieval, prompting and API logic
+  api/        HTTP server, handlers and errors
+  apps/       Canvas, chat and document features
+  core/       Gemini client, knowledge search, settings, logging
+frontend/     React app: chat, canvas, layout and voice
+data/         Source data and the processed university index
+docs/         Architecture, deployment, report and presentation
+notebooks/    Experiments
+scripts/      Index refresh, reports, deployment and log review
+tests/        Backend tests
 ```
 
-## Local Development
+Uploaded text, canvas files and logs are written to `tmp/` while the app runs. Git ignores them and you can delete them safely.
 
-Run frontend and API together from the repo root:
+## Course context
 
-```bash
-npm run dev
-```
+Built for the Group 1 "University Knowledge Assistant" track. It covers the three projects in the course handbook: a campus FAQ chatbot, a retrieval-based assistant and an agentic assistant.
 
-Useful individual commands:
+## Documentation
 
-```bash
-npm run dev:api
-npm run dev:frontend
-npm run build
-npm run preview
-```
-
-The app usually runs at `http://localhost:5173/` and the local API at `http://127.0.0.1:8765/`.
-
-For microphone support, use `localhost` or HTTPS.
-
-## Knowledge Refresh
-
-Refresh the backend DIU website index:
-
-```bash
-npm run refresh:knowledge
-```
-
-This updates:
-
-- `data/processed/daffodil_site_index.json`
-
-## Tests
-
-Run the full suite:
-
-```bash
-npm test
-```
-
-Run only frontend tests:
-
-```bash
-npm run test:frontend
-```
-
-Run only backend tests:
-
-```bash
-npm run test:backend
-```
-
-## Deployment
-
-The recommended production setup is to deploy the Python backend and a static frontend.
-
-The starter service definition for that permanent backend is in [render.yaml](./render.yaml).
-
-Submission-facing notes:
-
-- Architecture: [docs/architecture.md](./docs/architecture.md)
-- Deployment note: [docs/deployment.md](./docs/deployment.md)
-- Observability routine: [docs/observability.md](./docs/observability.md)
-
-
-## Runtime Files
-
-The repo intentionally keeps the `tmp/`, `tmp/uploaded_contexts/`, and `tmp/canvas_artifacts/` directories in place for local runtime behavior, but generated contents inside them are ignored and can be safely cleared.
-
-Observability runtime files:
-
-- `tmp/logs/backend_events.jsonl`
-
-Also ignored:
-
-- `.env` files
-- `node_modules/`
-- `frontend/dist/`
-- `output/` generated report artifacts
-- Python cache files
-- local logs
-
-## Notes
-
-- The frontend stores conversations in Supabase when configured, and falls back to browser-local storage when not.
-- The modular frontend architecture is organized into domain-specific apps under `frontend/src/apps/`.
-- Uploaded-document runtime context is kept under `tmp/uploaded_contexts/` during local use.
-- Canvas artifact HTML files are generated under `tmp/canvas_artifacts/` during local use.
-- Backend observability logs are written to `tmp/logs/backend_events.jsonl`.
-- Local helper caches under `frontend/dist/` and `output/` are disposable build artifacts, not source of truth.
-- Visual RAG (side-by-side document viewer) utilizes `TextRenderer` with PDF iframe support.
-- Keep secrets only in `.env` files and never commit them.
+- [Architecture](docs/architecture.md)
+- [Deployment](docs/deployment.md)
+- [Observability](docs/observability.md)
+- [Submission checklist](docs/submission_checklist.md)
